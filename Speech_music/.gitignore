@@ -1,0 +1,22 @@
+# R
+.Rhistory
+.Rproj.user/
+.RData
+.Ruserdata
+
+# OS
+.DS_Store
+
+# Generated outputs
+output/
+Rplots.pdf
+
+# Office / Excel lock files
+~$*
+
+# Archived copies of earlier code and check values (kept on disk, not tracked).
+# Archive folders committed before this rule stay tracked.
+docs/speech_music/archive/*_before_*
+
+# Files kept on disk but no longer used (renamed with INACTIVE; see the README beside them).
+*INACTIVE*

@@ -1,0 +1,25 @@
+# R
+.Rhistory
+.Rproj.user/
+.RData
+.Ruserdata
+
+# OS
+.DS_Store
+
+# Generated outputs
+output/
+Rplots.pdf
+
+# Archived copies of earlier code and check values (kept on disk, not tracked).
+# Archive folders committed before this rule stay tracked.
+docs/speech_music/archive/*_before_*
+
+# Files kept on disk but no longer used (renamed with INACTIVE; see the README beside them).
+*INACTIVE*
+
+# Participant data and raw interview material (never tracked; the Chapter 6
+# supplementary files in supplementary_files/ are tracked):
+input/qualitative/
+input/performers_spreadsheet.csv
+.git_INACTIVE*/

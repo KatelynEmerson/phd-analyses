@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "The Accent of Performance: analysis code"
+type: software
+authors:
+  - family-names: Emerson
+    given-names: Katelyn
+    affiliation: University of Cambridge
+date-released: 2026-12-03
+license: MIT
+abstract: >-
+  Analysis code for the PhD thesis 'The Accent of Performance: Mixed-Methods
+  Analyses of Organists' Rubato and Articulation' (University of Cambridge).
+  The data come from the ORgAN dataset.
+references:
+  - type: thesis
+    title: "The Accent of Performance: Mixed-Methods Analyses of Organists' Rubato and Articulation"
+    authors:
+      - family-names: Emerson
+        given-names: Katelyn
+    institution:
+      name: University of Cambridge

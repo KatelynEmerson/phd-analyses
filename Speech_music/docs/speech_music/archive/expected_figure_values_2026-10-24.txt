@@ -1,0 +1,77 @@
+FIGURE 1 (Prose-Poetry by group)
+  speaking_rate              All          n=30 r=0.886
+  speaking_rate              English      n=15 r=0.874
+  speaking_rate              Non-English  n=15 r=0.787
+  cv_syllable_duration_pct   All          n=30 r=0.388
+  cv_syllable_duration_pct   English      n=15 r=0.358
+  cv_syllable_duration_pct   Non-English  n=15 r=0.398
+  nPVI                       All          n=30 r=0.550
+  nPVI                       English      n=15 r=0.726
+  nPVI                       Non-English  n=15 r=0.590
+FIGURE 2a means
+  English L1      Prose   n=15 mean=231.2 se=9.3
+  English L1      Poetry  n=15 mean=179.6 se=7.7
+  Non-English L1  L1      n=15 mean=218.1 se=9.6
+  Non-English L1  Prose   n=15 mean=185.5 se=6.6
+  Non-English L1  Poetry  n=15 mean=152.0 se=4.6
+FIGURE 2b proficiency (spreadsheet levels)
+  27   EP  L1=224 prose=184
+  03       LP  L1=286 prose=144
+  10    PP  L1=158 prose=151
+  16        PP  L1=240 prose=167
+  23       PP  L1=203 prose=169
+  08    PP  L1=183 prose=169
+  17    FP  L1=185 prose=173
+  28   FP  L1=189 prose=176
+  22     FP  L1=272 prose=181
+  25      FP  L1=193 prose=198
+  24  FP  L1=215 prose=199
+  30    FP  L1=245 prose=214
+  12       NP  L1=190 prose=201
+  13        NP  L1=222 prose=223
+  05     NP  L1=265 prose=233
+  rho(proficiency, L1) n=15 = -0.004
+  rho(proficiency, Prose) n=15 = 0.787
+  rho(proficiency, Poetry) n=15 = 0.494
+  rho(proficiency, ratio) n=15 = 0.583
+FIGURE 3 (from performance_movement_correlations / note_value_movement_correlations)
+  mean_tempo  Fantasia-Fugue: 0.45
+  mean_tempo  Fantasia-MI: 0.45
+  mean_tempo  Fantasia-MIV: 0.45
+  mean_tempo  Fugue-MI: 0.51
+  mean_tempo  Fugue-MIV: 0.62
+  mean_tempo  MI-MIV: 0.72
+  cv_ibi_pct  Fantasia-Fugue: 0.64
+  cv_ibi_pct  Fantasia-MI: 0.42
+  cv_ibi_pct  Fantasia-MIV: 0.22
+  cv_ibi_pct  Fugue-MI: 0.50
+  cv_ibi_pct  Fugue-MIV: 0.08
+  cv_ibi_pct  MI-MIV: 0.43
+  ibi_nPVI    Fantasia-Fugue: 0.51
+  ibi_nPVI    Fantasia-MI: 0.46
+  ibi_nPVI    Fantasia-MIV: 0.36
+  ibi_nPVI    Fugue-MI: 0.82
+  ibi_nPVI    Fugue-MIV: 0.66
+  ibi_nPVI    MI-MIV: 0.58
+  note semiquaver Fantasia-Fugue: 0.31 (n=30)
+  note semiquaver Fantasia-MIV: -0.21 (n=29)
+  note semiquaver Fugue-MIV: 0.14 (n=29)
+  note quaver     Fantasia-Fugue: 0.32 (n=30)
+  note quaver     Fantasia-MI: 0.39 (n=29)
+  note quaver     Fantasia-MIV: 0.26 (n=29)
+  note quaver     Fugue-MI: 0.47 (n=29)
+  note quaver     Fugue-MIV: 0.16 (n=29)
+  note quaver     MI-MIV: 0.41 (n=29)
+  note crotchet   Fantasia-Fugue: 0.27 (n=30)
+  note crotchet   Fantasia-MI: 0.23 (n=29)
+  note crotchet   Fantasia-MIV: 0.42 (n=29)
+  note crotchet   Fugue-MI: 0.61 (n=29)
+  note crotchet   Fugue-MIV: 0.38 (n=29)
+  note crotchet   MI-MIV: 0.62 (n=29)
+FIGURE 5
+  rate_tempo_z All          n=29 r=0.255
+  rate_tempo_z English      n=15 r=0.521
+  rate_tempo_z Non-English  n=14 r=0.131
+  npvi_note_mendelssohn_crotchet All          n=29 r=0.661
+  npvi_note_mendelssohn_crotchet English      n=15 r=0.688
+  npvi_note_mendelssohn_crotchet Non-English  n=14 r=0.636

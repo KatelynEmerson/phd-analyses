@@ -1,0 +1,6 @@
+# Python packages used by the alignment scripts (versions not pinned; record yours with `pip freeze` if you need to reproduce a run).
+mido          # fix_performance_midi_from_midi.py, fix_performance_midi_from_csv.py
+pretty-midi   # fix_performance_midi_*.py, queens_swell_clusters.py
+partitura     # score-performance_alignment.py (load score and performance MIDI)
+parangonar    # score-performance_alignment.py (TheGlueNoteMatcher, save_parangonada_csv)
+# synctoolbox @ git+https://github.com/meinardmueller/synctoolbox.git   # only for sync_organ_example (optional)

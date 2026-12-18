@@ -1,0 +1,78 @@
+# PhD analyses, combined repository (3 December 2026)
+
+# Interview transcripts and analysis workbooks are in the ORgAN dataset, not here.
+interviews/
+*do_not_send*
+*names_to_review*
+
+# Large data, which come from the ORgAN dataset (see README).
+organ_alignment/output/
+organ_score_expression/input/notes.csv
+organ_score_expression/input/df_interpretation_note_features.parquet
+organ_score_expression/input/df_interpretation_note_annotations.csv
+
+# Empty MIDI left from an alignment check.
+organ_alignment/performanceMIDI_output_adjusted.mid
+
+# Old speech output. The other folders already ignore output/.
+Speech_analyses/output/
+
+# A separate paper, not part of the thesis. Its scripts read workbooks that
+# are not in this repository.
+mixed_methods_analyses/analyses/stances_paper/
+mixed_methods_analyses/input/organ_familiarity_2026-11-27.csv
+
+# Files set aside during the clean-up, and the old per-folder git histories.
+_to_delete/
+.git_INACTIVE*/
+
+# Working notes for AI assistants that are not part of the analyses.
+# (Each folder's AGENTS.md is kept: it records the conventions the code follows.)
+CLAUDE.md
+.cursorrules
+.cursor/
+organ_score_expression/docs/agent_history/
+organ_score_expression/docs/*Normative model of organists*
+
+# R, Python, and system files.
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+Rplots.pdf
+__pycache__/
+.venv/
+.DS_Store
+~$*
+*.whl
+
+# Files kept on disk but no longer used.
+*INACTIVE*
+inactive/
+organ_alignment/archive/
+
+# Participant questionnaire (birth and current city, teachers, and so on): in the ORgAN dataset, not here.
+**/performers_spreadsheet.csv
+**/performers_spreadsheet.xlsx
+
+# Snapshots of the thesis chapters (participants' names), thesis-editing files,
+# and working drafts. Not part of the analyses. Set aside 17 Dec 2026.
+.gdocs-callout-comments-20261207/
+.heading-edits-b1.json
+.heading-edits-b2.json
+.heading-edits-temp.json
+Claude outputs/
+
+# Licensed font files. The figures use Times New Roman, which must be installed
+# on the system; these files are not redistributed.
+Times New Roman*.ttf
+
+# Private to-do lists.
+Speech_music/docs/OPEN_WORK.md
+organ_score_expression/docs/OPEN_WORK.md
+mixed_methods_analyses/docs/OPEN_WORK.md
+
+# Birth-country and piece-history codings do not ship (17 Dec 2026).
+# Scripts that need them read the questionnaire supplied with the dataset.
+**/ch6_player_origin_coding_2026-12-10.csv
+**/ch6_piece_history_coding_2026-12-12.csv

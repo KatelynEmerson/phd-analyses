@@ -1,0 +1,40 @@
+# R
+.Rhistory
+.Rproj.user/
+.RData
+.Ruserdata
+
+# OS
+.DS_Store
+
+# Generated outputs
+output/
+Rplots.pdf
+
+# Large local media (see performances_spreadsheet.csv for metadata)
+input/audio/
+
+# Master note table (too large for GitHub). Keep a local copy in input/.
+input/notes.csv
+
+# Rebuilt from notes.csv; never commit derived tables
+input/df_interpretation_note_features.parquet
+input/df_interpretation_note_annotations.csv
+input/df_note_articulation_features.csv
+input/df_*_overlap*.csv
+
+# Local bios and publicity decks; not part of this paper
+publicity/
+
+# Dated pre-edit copies of masters (notes.csv is ~77 MB)
+input/backups_*/
+
+# Derived release-not-observed flags (tools/build_release_unobserved_flags.py)
+input/df_release_unobserved_flags.csv
+input/df_release_unobserved_flags.csv.notes_sha256
+# Blip onset kept; release taken from a longer unused press
+input/df_blip_release_merges.csv
+input/df_blip_release_merges.csv.notes_sha256
+
+# Staged interpretation-build cache (input/cache/<stage>.rds)
+input/cache/
