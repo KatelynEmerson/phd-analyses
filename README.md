@@ -2,7 +2,7 @@
 
 This repository contains the analysis code for the PhD thesis *The Accent of Performance: Mixed-Methods Analyses of Organists' Rubato and Articulation* (Katelyn Emerson, University of Cambridge). The thesis studies how 30 professional organists shape timing and articulation in complete performances of Bach and Mendelssohn on two organs, and how that shaping relates to the score, to each player's speech, and to the instrument and room.
 
-The recordings, interviews, and score-aligned MIDI analysed here come from the ORgAN dataset (Organists, Recordings, And iNterviews), described in Chapter 3. This repository holds the code that turns those data into the thesis's results; the data themselves are in the dataset.
+The recordings, interviews, and score-aligned MIDI analysed here come from the ORgAN dataset (Organists, Recordings, And iNterviews), described in Chapter 3. This repository holds the code that turns those data into the thesis' results; the data themselves are in the dataset.
 
 ## Participants are numbered, not named
 
@@ -81,7 +81,7 @@ Several scripts stop if a neighbouring folder has changed since they last read i
 
 ## Notes for readers
 
-Each folder has its own README and an `AGENTS.md`. The AGENTS files set out the conventions the code follows (for example, that a positive articulation value is an overlap, and a positive IOI value is faster than the performance's median) for anyone, including an AI coding assistant, working in the folder. Where AI assistance was used in the analyses is set out in the thesis's declaration.
+Each folder has its own README and an `AGENTS.md`. The AGENTS files set out the conventions the code follows (for example, that a positive articulation value is an overlap, and a positive IOI value is faster than the performance's median) for anyone, including an AI coding assistant, working in the folder. Where AI assistance was used in the analyses is set out in the thesis' declaration.
 
 Folders and files with 'INACTIVE' in their names, and archived copies of earlier code, are kept locally as a record but are not part of this repository.
 
