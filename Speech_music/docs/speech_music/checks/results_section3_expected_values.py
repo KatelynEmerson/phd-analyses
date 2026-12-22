@@ -122,7 +122,7 @@ bp=[r(*bcv[[a,b]].dropna().T.values) for a,b in itertools.combinations(MVS,2)]; 
 # English-L1 prose rate x tempo by movement range
 er=[out[f'T5|rate|{m}|eng|prose'] for m in MVS]; put('rate|eng_prose_min',min(er)); put('rate|eng_prose_max',max(er))
 # specificity partials (Table 6)
-specs={'raw':[],'ioi':['ioi'],'rate_cv':['r','c'],'rate_cv_ioi':['r','c','ioi'],'all':['r','c','ioi','ncv']}
+specs={'raw':[],'ioi':['ioi'],'rate':['r'],'rate_cv':['r','c'],'rate_cv_ioi':['r','c','ioi'],'all':['r','c','ioi','ncv']}
 for t,mask in [('poetry',None),('prose',None),('native',~eng)]:
     col={'poetry':'Poetry','prose':'Prose','native':'L1'}[t]
     res_={k:[] for k in specs}
@@ -191,11 +191,14 @@ def read_sheets(fn):
         d['next_pause']=d.real_pause.shift(-1,fill_value=False)
         out[sh[0].upper()+sh[1:]]=d.reset_index(drop=True)
     return out
-def strong_weak(d,scan):
+def strong_weak(d,scan,drop_inverted_openings=False):
     syl=d[~d.dash].reset_index(drop=True); assert len(syl)==56
     syl['line']=np.repeat(range(1,9),LINE_LENS); syl['pos']=np.concatenate([np.arange(1,n+1) for n in LINE_LENS])
     syl['final']=syl.pos==syl.line.map(dict(zip(range(1,9),LINE_LENS)))
     k=syl[syl.pron & ~syl.final & ~syl.next_pause]
+    # Dropping positions 1 and 2 of the inverted lines leaves the two scansions identical.
+    if drop_inverted_openings:
+        k=k[~(k.line.isin(INVERTED_LINES)&(k.pos<=2))]
     st=k.apply(lambda r: r.pos in scan[r.line],axis=1)
     return np.log(k.dur[st]).mean()-np.log(k.dur[~st]).mean()
 # Lines 2, 3, 6, 7 and 8 open on a strong syllable. Position 2 is
@@ -228,6 +231,7 @@ poem_d=read_sheets('poetry.xlsx'); prose_d=read_sheets('prose.xlsx')
 ex=pd.DataFrame({
  'sw':{k:strong_weak(v,SCAN) for k,v in poem_d.items()},
  'sw_strict':{k:strong_weak(v,SCAN_STRICT) for k,v in poem_d.items()},
+ 'sw_no_inverted':{k:strong_weak(v,SCAN,True) for k,v in poem_d.items()},
  'inv_unstressed':{k:inverted_unstressed(v) for k,v in poem_d.items()}})
 ex2=pd.DataFrame({
  'pf':{k:phrase_final(v) for k,v in prose_d.items()},
@@ -260,6 +264,7 @@ ex_r('1a',ex.sw,cnp); ex_r('1b',onb.all4.dropna(),npv.Poetry); ex_r('1c',ex.sw,o
 ex_r('1_within_speech',ex.sw,npv.Poetry); ex_r('1_within_perf',onb.all4.dropna(),cnp)
 ex_r('1a_strict',ex.sw_strict,cnp); ex_r('1c_strict',ex.sw_strict,onb.all4.dropna()); ex_r('1_within_speech_strict',ex.sw_strict,npv.Poetry)
 ex_r('scansion_agreement',ex.sw,ex.sw_strict)
+ex_r('1c_no_inverted',ex.sw_no_inverted,onb.all4.dropna())
 ex_r('inv_unstressed',ex.inv_unstressed,onb.all4.dropna())
 put('EX|desc|inv_unstressed|n_positive',int((ex.inv_unstressed>0).sum()))
 put('EX|desc|inv_unstressed|n_readers',int(ex.inv_unstressed.notna().sum()))

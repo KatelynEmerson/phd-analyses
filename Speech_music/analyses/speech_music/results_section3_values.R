@@ -259,7 +259,8 @@ put("rate|eng_prose_min", min(x)); put("rate|eng_prose_max", max(x))
 # ---------------------------------------------------------------------------
 # Table 6: syllable nPVI x note nPVI with comparison measures held constant
 # ---------------------------------------------------------------------------
-specs <- list(raw = character(), ioi = "ioi", rate_cv = c("r", "c"),
+# rate alone added 20 Dec 2026 (Results 5.3.3.2: poetry median r = .457).
+specs <- list(raw = character(), ioi = "ioi", rate = "r", rate_cv = c("r", "c"),
               rate_cv_ioi = c("r", "c", "ioi"), all = c("r", "c", "ioi", "ncv"))
 sample_col <- c(poetry = "Poetry", prose = "Prose", native = "L1")
 for (t in names(sample_col)) {
@@ -406,7 +407,7 @@ ex_syl <- load_speech_syllables() %>%
          next_pause = coalesce(lead(real_pause), FALSE)) %>%
   ungroup()
 
-strong_weak <- function(d, scan) {
+strong_weak <- function(d, scan, drop_inverted_openings = FALSE) {
   s <- d %>% filter(!dash)
   stopifnot(nrow(s) == 56)
   s <- s %>% mutate(line = rep(seq_along(LINE_LENS), LINE_LENS),
@@ -414,6 +415,9 @@ strong_weak <- function(d, scan) {
                     final = pos == LINE_LENS[line],
                     strong = map2_lgl(line, pos, ~ .y %in% scan[[.x]])) %>%
     filter(pron, !final, !next_pause)
+  # Dropping positions 1 and 2 of the inverted lines leaves the two scansions
+  # identical (Results 5.3.4: r = .352). Added 20 Dec 2026.
+  if (drop_inverted_openings) s <- s %>% filter(!(line %in% INVERTED_LINES & pos <= 2))
   mean(log(s$dur[s$strong])) - mean(log(s$dur[!s$strong]))
 }
 # Lines 2, 3, 6, 7 and 8 open on a strong syllable. Position 2 of those lines
@@ -458,6 +462,7 @@ by_reader <- function(corpus_name, f, ...) {
 }
 sw        <- by_reader("poetry", strong_weak, scan = SCAN)
 sw_strict <- by_reader("poetry", strong_weak, scan = SCAN_STRICT)
+sw_no_inverted <- by_reader("poetry", strong_weak, scan = SCAN, drop_inverted_openings = TRUE)
 inv_unstressed <- by_reader("poetry", inverted_unstressed)
 pf        <- by_reader("prose", phrase_final)
 pf_var <- list(pf_sentence = by_reader("prose", phrase_final, kind = "sentence"),
@@ -507,6 +512,7 @@ ex_r("1c", sw, col_x(onbeat, "all4"))
 ex_r("1_within_speech", sw, poetry_npvi); ex_r("1_within_perf", col_x(onbeat, "all4"), note_npvi_comp)
 ex_r("1a_strict", sw_strict, note_npvi_comp); ex_r("1c_strict", sw_strict, col_x(onbeat, "all4"))
 ex_r("1_within_speech_strict", sw_strict, poetry_npvi); ex_r("scansion_agreement", sw, sw_strict)
+ex_r("1c_no_inverted", sw_no_inverted, col_x(onbeat, "all4"))
 ex_r("inv_unstressed", inv_unstressed, col_x(onbeat, "all4"))
 put("EX|desc|inv_unstressed|n_positive", sum(inv_unstressed$x > 0))
 put("EX|desc|inv_unstressed|n_readers", nrow(inv_unstressed))
@@ -520,7 +526,8 @@ for (v in names(pf_var)) {
 }
 for (m in MOVEMENTS) ex_r(paste0("2b|", m), col_x(phrase_slow, m), col_x(beat_cv, m))
 
-# Bootstrap 95% CIs for the primary exploratory correlations (Appendix A14);
+# Bootstrap 95% CIs for the primary exploratory correlations (Appendix A14),
+# and for poetry nPVI x composite note nPVI (comp_poetry, last);
 # written separately because resampling is not reproduced by the Python check.
 set.seed(20261101)
 boot_ci <- function(a, b, B = 2000) {
@@ -536,7 +543,15 @@ ex_ci <- list(`1a` = boot_ci(sw, note_npvi_comp), `1b` = boot_ci(col_x(onbeat, "
               `2c` = boot_ci(pf, col_x(phrase_slow, "all4")), `2d` = boot_ci(pf, col_x(beat_cv, "all4")),
               # Strict-scansion 1c (Results 3.4; Table A14f), added 8 Nov 2026. Kept last so
               # the resamples drawn for the CIs above are unchanged.
-              `1c_strict` = boot_ci(sw_strict, col_x(onbeat, "all4")))
+              `1c_strict` = boot_ci(sw_strict, col_x(onbeat, "all4")),
+              # Poetry nPVI x composite note nPVI (r = .721; Results 5.3.1.2), added
+              # 19 Dec 2026. A main result, not an exploratory one: it is drawn here
+              # only so that it follows the CIs above.
+              comp_poetry = boot_ci(poetry_npvi, note_npvi_comp),
+              # Strong-weak ratio without the inverted openings, vs on-beat
+              # lengthening (r = .352; Results 5.3.4), added 20 Dec 2026.
+              # Kept last so the resamples drawn for the CIs above are unchanged.
+              `1c_no_inverted` = boot_ci(sw_no_inverted, col_x(onbeat, "all4")))
 write_csv(tibble(test = names(ex_ci), ci_low = map_dbl(ex_ci, 1), ci_high = map_dbl(ex_ci, 2)),
           output_path("speech_music", "summaries", "exploratory_metre_phrasing_ci.csv"))
 write_csv(reduce(list(rename(sw, strong_weak = x), rename(sw_strict, strong_weak_strict = x),
