@@ -33,6 +33,7 @@ fams <- tryCatch(
 fam <- if ("Times New Roman" %in% fams) "Times New Roman" else "Liberation Serif"
 
 blue <- "#0072B2"
+light_blue <- "#3A9BDC"  # lighter blue for Figures 6.2 and 6.5 (21 Dec 2026), clearer against the dark grey
 orange <- "#D55E00"
 dark <- "grey30"
 pale <- "grey80"
@@ -90,7 +91,7 @@ fig_6_2 <- ggplot(tempo_long, aes(organ, v, group = performer)) +
   scale_size(range = c(0.8, 1.05), guide = "none") +
   geom_line(data = tempo_median, aes(group = 1), colour = orange, linewidth = 1.1) +
   geom_point(data = tempo_median, aes(group = 1), colour = orange, size = 1.6) +
-  scale_colour_manual(values = c(dark, blue, pale), name = NULL) +
+  scale_colour_manual(values = c(dark, light_blue, pale), name = NULL) +
   facet_wrap(~movement, nrow = 1, scales = "free_y") +
   scale_x_discrete(expand = expansion(add = .25)) +
   labs(x = NULL, y = "Mean tempo (beats per minute)") + th
@@ -130,10 +131,12 @@ fig_6_5 <- ggplot(artic_long, aes(organ, v, group = performer)) +
   scale_size(range = c(0.8, 1.05), guide = "none") +
   geom_line(data = artic_median, aes(group = 1), colour = orange, linewidth = 1.1) +
   geom_point(data = artic_median, aes(group = 1), colour = orange, size = 1.6) +
-  scale_colour_manual(values = c(dark, blue, pale), name = NULL) +
+  scale_colour_manual(values = c(dark, light_blue, pale), name = NULL) +
   facet_wrap(~movement, nrow = 1) +
   scale_x_discrete(expand = expansion(add = .25)) +
-  labs(x = NULL, y = "Median articulation (% of the IOI)") + th
+  labs(x = NULL, y = "Median articulation (% of the IOI)") + th +
+  theme(legend.key.spacing.x = unit(4, "pt"), legend.key.width = unit(14, "pt"),
+        legend.margin = margin(0, 0, 0, 0))  # one-row legend, as in Figure 6.2
 save_fig(fig_6_5, "fig6_5_articulation.png", 5.9, 3.2)
 
 # Figure 6.7: self-similarity (timing and articulation from step 5; asynchrony from step 5b)
