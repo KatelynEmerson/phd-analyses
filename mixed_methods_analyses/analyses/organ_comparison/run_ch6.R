@@ -24,6 +24,7 @@ r_scripts <- c(
   "step2_ibi_cv_by_organ.R",
   "step3_articulation_coverage.R",
   "step3_articulation_by_organ.R",
+  "step3b_articulation_range.R",
   "step4_order_check.R",
   "step4b_changes_together.R",
   "step5_self_similarity.R",
@@ -64,7 +65,8 @@ r_scripts <- c(
   "step7e_25_04_bass.R",
   "step7e_group_readings.R",
   "step7g_postplay_measures.R",
-  "step7g_retests.R"
+  "step7g_retests.R",
+  "step7g_bar_split_ranks.R"
 )
 py_scripts <- c(
   "step7e_same_at_both_passages.py",

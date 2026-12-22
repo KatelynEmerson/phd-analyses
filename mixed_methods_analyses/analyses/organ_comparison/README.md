@@ -47,6 +47,7 @@ A 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expe
 | `step2_ibi_cv_by_organ.R` | Beat-to-beat tempo variation (IBI CV), for the whole movement and without its final two bars. |
 | `step3_articulation_coverage.R` | How many notes each filter on the articulation measure leaves, and whether each performance's mean and median agree. |
 | `step3_articulation_by_organ.R` | Articulation at each organ, with and without the pedal, by the median and the mean. |
+| `step3b_articulation_range.R` | How much articulation varies within each performance (from the 10th to the 90th percentile of its notes), as a percentage of the inter-onset interval and in milliseconds, as measured and at the participant's Emmanuel tempo; and the share of notes joined to or overlapping the next (§6.3.2). |
 | `step4_order_check.R` | The six participants who played Queens' first against the others, and the repeat takes of the same movement on the same organ as a benchmark for the minimums. |
 | `step4b_changes_together.R` | Whether the changes in tempo, tempo variation, and articulation between the organs go together across participants. |
 
@@ -92,6 +93,7 @@ A 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expe
 |---|---|
 | `step7g_postplay_measures.R` | Whole-movement measures for these statements: the spread of articulation, articulation in each half, and the hold of the final chord. |
 | `step7g_retests.R` | The readings revised after the first results: beat timing within and between bars, and the articulation of upper against lower manual voices. |
+| `step7g_bar_split_ranks.R` | Where each participant's change in bar-to-bar tempo variation falls in the group (§6.3.1). |
 | `step8_same_at_both_consistency.py`, `step8b_permutation_ps.py` | The 11 participants who said they played the same at both organs, set against the others, with permutation tests (§6.4). |
 
 ## Files Not in the Repository

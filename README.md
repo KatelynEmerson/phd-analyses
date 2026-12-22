@@ -52,7 +52,7 @@ python3 analyses/speech_music/permutation_tests.py
 The Python script before `results_section3_values.R` recomputes the chapter's values independently, and the R script prints any value on which the two disagree.
 
 **Chapter 6** (`mixed_methods_analyses/analyses/organ_comparison/`; that folder's README describes each script and the rules they share). Every script runs in order with `Rscript analyses/organ_comparison/run_ch6.R`, from `mixed_methods_analyses/`:
-- tempo, tempo variation, and articulation at the two organs: `step1_mean_tempo_by_organ.R`, `step1b_median_tempo_by_organ.R`, `step2_ibi_cv_by_organ.R`, and `step3_articulation_by_organ.R`;
+- tempo, tempo variation, and articulation at the two organs: `step1_mean_tempo_by_organ.R`, `step1b_median_tempo_by_organ.R`, `step2_ibi_cv_by_organ.R`, `step3_articulation_by_organ.R`, and `step3b_articulation_range.R`;
 - organ order and repeat takes: `step4_order_check.R` and `step4b_changes_together.R`;
 - how alike each player's two performances are (Table 6.6): `step5_self_similarity.R`, with the asynchrony measures in `step5b_asynchrony_self_similarity.R` to `step5e_bars_35_44.R`;
 - added notes such as trills: `stepP_added_notes.R`;
