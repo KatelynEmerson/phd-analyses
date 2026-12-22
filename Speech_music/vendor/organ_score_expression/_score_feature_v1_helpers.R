@@ -595,7 +595,7 @@ coef_term_labels_v1 <- c(
   ascending_next_z = "Ascending-next",
   descending_next_z = "Descending-next",
   is_in_chord = "In-chord",
-  n_pitches_z = "N pitches in chord (SD)",
+  n_pitches_z = "Chord size",
   in_diminished_chord = "Diminished",
   is_cadence = "Cadential resolution",
   log_duration_z = "Note duration (log, SD)",
@@ -687,15 +687,15 @@ y_labels_with_sections <- function(laid, fontsize = 11) {
   function(breaks) breaks
 }
 
-v1_section_facet <- function(col_facet = NULL) {
+v1_section_facet <- function(col_facet = NULL, pad_section = TRUE) {
   args <- list(
     scales = "free_y",
     space = "free_y",
     switch = "y",
     labeller = ggplot2::labeller(
-      # Three extra spaces after the band name so it is not jammed
-      # against the first predictor.
-      section = function(x) paste0(x, "      ")
+      # Trailing spaces keep the band name off the first predictor.
+      # The overlay figures omit them so the name can sit beside the block.
+      section = if (pad_section) function(x) paste0(x, "      ") else function(x) x
     )
   )
   form <- if (is.null(col_facet)) {
@@ -727,20 +727,176 @@ v1_section_strip_theme <- function(y_size) {
   )
 }
 
-align_v1_section_strips <- function(g) {
+set_strip_text_y <- function(gr, y, vjust) {
+  if (inherits(gr, "text")) {
+    gr$y <- y
+    gr$vjust <- vjust
+    return(gr)
+  }
+  if (!is.null(gr$children) && length(gr$children)) {
+    for (nm in names(gr$children)) {
+      gr$children[[nm]] <- set_strip_text_y(gr$children[[nm]], y, vjust)
+    }
+  }
+  if (!is.null(gr$grobs) && length(gr$grobs)) {
+    for (j in seq_along(gr$grobs)) {
+      gr$grobs[[j]] <- set_strip_text_y(gr$grobs[[j]], y, vjust)
+    }
+  }
+  gr
+}
+
+shift_strip_text_x <- function(gr, dx) {
+  if (inherits(gr, "text")) {
+    gr$x <- gr$x + dx
+    return(gr)
+  }
+  if (!is.null(gr$children) && length(gr$children)) {
+    for (nm in names(gr$children)) {
+      gr$children[[nm]] <- shift_strip_text_x(gr$children[[nm]], dx)
+    }
+  }
+  if (!is.null(gr$grobs) && length(gr$grobs)) {
+    for (j in seq_along(gr$grobs)) {
+      gr$grobs[[j]] <- shift_strip_text_x(gr$grobs[[j]], dx)
+    }
+  }
+  gr
+}
+
+axis_label_native_y <- function(gr) {
+  if (inherits(gr, "text") && !is.null(gr$y) && grid::is.unit(gr$y)) {
+    if (all(grid::unitType(gr$y) == "native")) {
+      return(as.numeric(gr$y))
+    }
+  }
+  out <- numeric()
+  if (!is.null(gr$children) && length(gr$children)) {
+    for (nm in names(gr$children)) {
+      out <- c(out, axis_label_native_y(gr$children[[nm]]))
+    }
+  }
+  if (!is.null(gr$grobs) && length(gr$grobs)) {
+    for (j in seq_along(gr$grobs)) {
+      out <- c(out, axis_label_native_y(gr$grobs[[j]]))
+    }
+  }
+  out
+}
+
+resolve_gtable_heights_cm <- function(heights, fig_width_in, fig_height_in) {
+  tf <- tempfile(
+    pattern = "v1_forest_heights_",
+    tmpdir = "output/analyses/figures",
+    fileext = ".png"
+  )
+  grDevices::png(tf, width = fig_width_in, height = fig_height_in, units = "in", res = 150)
+  on.exit({
+    grDevices::dev.off()
+    unlink(tf)
+  }, add = TRUE)
+  types <- grid::unitType(heights)
+  is_null <- types == "null"
+  fixed_cm <- vapply(seq_along(heights), function(i) {
+    if (is_null[i]) {
+      0
+    } else {
+      grid::convertHeight(heights[i], "cm", valueOnly = TRUE)
+    }
+  }, numeric(1))
+  remain <- fig_height_in * 2.54 - sum(fixed_cm)
+  null_w <- vapply(seq_along(heights), function(i) {
+    if (is_null[i]) as.numeric(heights[i]) else 0
+  }, numeric(1))
+  if (sum(null_w) > 0) {
+    fixed_cm[is_null] <- remain * null_w[is_null] / sum(null_w)
+  }
+  fixed_cm
+}
+
+# Distance from the top of the figure to a label centre, in cm.
+label_centre_from_top_cm <- function(row_top_cm, row_height_cm, native_y) {
+  row_top_cm + (1 - native_y) * row_height_cm
+}
+
+align_v1_section_strips <- function(g, on_block_line = FALSE,
+                                    fig_width_in = NULL, fig_height_in = NULL) {
   # Facet strips fill the panel height; pin the band name to the first
   # (top) predictor instead of vertically centering it.
+  # on_block_line: place the name midway between the previous family's last
+  # predictor and this family's first predictor, and shift it right so its
+  # right edge matches the predictor names.
   ix <- grep("^strip-l", g$layout$name)
+  strip_shift <- grid::unit(0, "cm")
+  if (on_block_line && length(ix)) {
+    strip_col <- min(g$layout$l[grepl("^strip-l", g$layout$name)])
+    axis_col <- min(g$layout$l[grepl("^axis-l", g$layout$name)])
+    if (is.finite(strip_col) && is.finite(axis_col) && axis_col > strip_col) {
+      strip_shift <- sum(g$widths[(strip_col + 1):axis_col]) - grid::unit(0.14, "cm")
+    }
+  }
+  strip_y <- NULL
+  if (on_block_line && length(ix) && !is.null(fig_height_in) && !is.null(fig_width_in)) {
+    heights_cm <- resolve_gtable_heights_cm(g$heights, fig_width_in, fig_height_in)
+    row_top_cm <- c(0, cumsum(heights_cm)[-length(heights_cm)])
+    ord <- order(g$layout$t[ix])
+    ix_ord <- ix[ord]
+    first_y <- last_y <- rep(NA_real_, length(ix_ord))
+    panel_row <- g$layout$t[ix_ord]
+    for (k in seq_along(ix_ord)) {
+      axis_name <- paste0("axis-l-", k)
+      axis_i <- which(g$layout$name == axis_name)
+      if (!length(axis_i)) {
+        next
+      }
+      ys <- axis_label_native_y(g$grobs[[axis_i[1]]])
+      if (!length(ys)) {
+        next
+      }
+      row <- panel_row[k]
+      first_y[k] <- label_centre_from_top_cm(row_top_cm[row], heights_cm[row], max(ys))
+      last_y[k] <- label_centre_from_top_cm(row_top_cm[row], heights_cm[row], min(ys))
+    }
+    header_rows <- which(grepl("^strip-t", g$layout$name))
+    header_centre <- NA_real_
+    if (length(header_rows)) {
+      header_row <- g$layout$t[header_rows[1]]
+      header_centre <- row_top_cm[header_row] + heights_cm[header_row] / 2
+    }
+    strip_y <- vapply(seq_along(ix_ord), function(k) {
+      row <- panel_row[k]
+      upper <- if (k == 1) header_centre else last_y[k - 1]
+      if (!is.finite(upper) || !is.finite(first_y[k]) || heights_cm[row] <= 0) {
+        return(1)
+      }
+      mid <- (upper + first_y[k]) / 2
+      1 - (mid - row_top_cm[row]) / heights_cm[row]
+    }, numeric(1))
+    names(strip_y) <- g$layout$name[ix_ord]
+  }
   for (i in ix) {
     gt <- g$grobs[[i]]
     if (!inherits(gt, "gtable") || !length(gt$grobs)) {
       next
     }
-    inner <- gt$grobs[[1]]
-    gt$grobs[[1]] <- grid::grobTree(
-      inner,
-      vp = grid::viewport(y = grid::unit(1, "npc"), just = "top")
-    )
+    if (on_block_line) {
+      y_npc <- 1
+      if (!is.null(strip_y) && g$layout$name[i] %in% names(strip_y)) {
+        y_npc <- unname(strip_y[[g$layout$name[i]]])
+      }
+      gt$grobs[[1]] <- set_strip_text_y(
+        gt$grobs[[1]],
+        grid::unit(y_npc, "npc"),
+        0.5
+      )
+      gt$grobs[[1]] <- shift_strip_text_x(gt$grobs[[1]], strip_shift)
+    } else {
+      inner <- gt$grobs[[1]]
+      gt$grobs[[1]] <- grid::grobTree(
+        inner,
+        vp = grid::viewport(y = grid::unit(1, "npc"), just = "top")
+      )
+    }
     gt$layout$clip <- "off"
     g$grobs[[i]] <- gt
     g$layout$clip[i] <- "off"
@@ -804,9 +960,15 @@ place_technique_legend_at_panel <- function(g, fig_width_in, panel_index = 3L) {
   g
 }
 
-save_v1_forest <- function(filename, plot, width, height, dpi = 150, split_legend = FALSE) {
+save_v1_forest <- function(filename, plot, width, height, dpi = 150, split_legend = FALSE,
+                           on_block_line = FALSE) {
   path <- output_fig("analyses", filename)
-  g <- align_v1_section_strips(ggplot2::ggplotGrob(plot))
+  g <- align_v1_section_strips(
+    ggplot2::ggplotGrob(plot),
+    on_block_line = on_block_line,
+    fig_width_in = width,
+    fig_height_in = height
+  )
   if (split_legend) {
     g <- place_technique_legend_at_panel(g, width)
   }
@@ -831,7 +993,7 @@ v1_forest_theme <- function(base_size = 10, y_size = 8) {
     )
 }
 
-v1_overlay_forest_theme <- function(base_size = 18, y_size = 18, legend_position = "right") {
+v1_overlay_forest_theme <- function(base_size = 21, y_size = 21, legend_position = "right") {
   roll <- "Times New Roman"
   legend_bottom <- identical(legend_position, "bottom")
   v1_forest_theme(base_size, y_size) +
@@ -845,13 +1007,16 @@ v1_overlay_forest_theme <- function(base_size = 18, y_size = 18, legend_position
         hjust = 1,
         margin = margin(r = 8)
       ),
-      # Right edge of the family name sits about a third of the way from
-      # its old place toward the left edge of the panels.
+      # Family name sits midway between the previous family's last predictor
+      # and this family's first predictor, right-aligned with the predictor
+      # names. Bold italic, 2 pt above the other figure text.
       strip.text.y.left = element_text(
         family = roll,
-        angle = 0, face = "italic", hjust = 1, vjust = 1, size = y_size,
-        margin = margin(t = 0, r = -80, b = 0, l = 0)
+        angle = 0, face = "bold.italic", hjust = 1, vjust = 0.5, size = y_size + 2,
+        margin = margin(t = 0, r = 8, b = 0, l = 0)
       ),
+      # Room for the family name between one block's last predictor and the next.
+      panel.spacing.y = unit(1.25, "lines"),
       plot.title = element_text(
         family = roll, size = base_size + 3, face = "bold", margin = margin(b = 8)
       ),
@@ -1104,7 +1269,7 @@ plot_v1_technique_forest <- function(td, title, subtitle, x_lab, legend_position
       )
     ) +
     ggplot2::scale_y_discrete() +
-    v1_section_facet("slice") +
+    v1_section_facet("slice", pad_section = FALSE) +
     ggplot2::labs(title = title, subtitle = subtitle, x = x_lab, y = NULL) +
     v1_overlay_forest_theme(legend_position = legend_position) +
     if (is.null(subtitle) || !nzchar(subtitle)) {

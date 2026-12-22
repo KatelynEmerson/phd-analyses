@@ -62,7 +62,8 @@ save_v1_forest(
   "ioi_articulation_v1_coefs_by_piece.png",
   p,
   width = 20,
-  height = 16
+  height = 17.5,
+  on_block_line = TRUE
 )
 
 p_bottom <- plot_v1_technique_forest(
@@ -77,8 +78,9 @@ save_v1_forest(
   "ioi_articulation_v1_coefs_by_piece_legend_bottom.png",
   p_bottom,
   width = 20,
-  height = 17,
-  split_legend = TRUE
+  height = 18.5,
+  split_legend = TRUE,
+  on_block_line = TRUE
 )
 
 message(output_fig("analyses", "ioi_articulation_v1_coefs_by_piece.png"))
