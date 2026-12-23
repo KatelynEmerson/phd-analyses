@@ -192,6 +192,11 @@ def main():
 
     out = []
     missing_align = []
+    lacking = [p for p in perfs if not (Path(a.alignment_root) / "output" / p / "ppart.csv").exists()]
+    if lacking:
+        sys.exit(f"No ppart.csv for {len(lacking)} performances under {a.alignment_root}/output, "
+                 "so nothing was written. Unpack organ_alignment/alignment_files.tar.gz (see the main "
+                 "README), or set ORGAN_ALIGNMENT_ROOT, then rerun.")
     for perf, rows in perfs.items():
         matched = [r for r in rows if r["_on_s"] is not None and r["_off_s"] is not None]
         ev = defaultdict(list)

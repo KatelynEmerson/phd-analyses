@@ -1,5 +1,7 @@
 # Python packages used by the analysis scripts outside organ_alignment
-# (organ_alignment has its own requirements.txt).
+# (organ_alignment has its own requirements.txt). Use Python 3.11: these
+# versions have no ready-made builds for Python 3.12 or later.
 numpy==1.26.4
 pandas==1.5.3
 scipy==1.13.1
+openpyxl==3.1.5

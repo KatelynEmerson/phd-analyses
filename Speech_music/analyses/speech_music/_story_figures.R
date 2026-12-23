@@ -751,7 +751,7 @@ if (requireNamespace("patchwork", quietly = TRUE)) {
     loo_range(f3c_ne_points$speech_value, f3c_ne_points$performance_value)
   ) %>%
     mutate(sample = "Non-English reading", group = "Other-L1, non-English reading")
-  # Check: same r and n as the Table A5 row (section3 correlations).
+  # Check: same r and n as the Table C10 row (section3 correlations).
   chk_ne <- section3_correlations %>%
     filter(
       sample == "L1", speech_measure == "speaking_rate", level == "organ_averaged",
@@ -770,7 +770,7 @@ if (requireNamespace("patchwork", quietly = TRUE)) {
     mutate(
       leave_one_out_min_r = coalesce(leave_one_out_min_r, eng_lo),
       leave_one_out_max_r = coalesce(leave_one_out_max_r, eng_hi),
-      # Native-English interval from the same table as the text (Table A6),
+      # Native-English interval from the same table as the text (§5.3.2.2),
       # not a second bootstrap with a different seed.
       boot_ci_low = if_else(group == "English-L1", eng_ci_lo, boot_ci_low),
       boot_ci_high = if_else(group == "English-L1", eng_ci_hi, boot_ci_high),

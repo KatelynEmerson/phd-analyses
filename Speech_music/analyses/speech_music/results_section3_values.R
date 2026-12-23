@@ -526,7 +526,7 @@ for (v in names(pf_var)) {
 }
 for (m in MOVEMENTS) ex_r(paste0("2b|", m), col_x(phrase_slow, m), col_x(beat_cv, m))
 
-# Bootstrap 95% CIs for the primary exploratory correlations (Appendix A14),
+# Bootstrap 95% CIs for the primary exploratory correlations (Exploratory Metre and Phrasing, Appendix C, Tables C17–C23),
 # and for poetry nPVI x composite note nPVI (comp_poetry, last);
 # written separately because resampling is not reproduced by the Python check.
 set.seed(20261101)
@@ -541,7 +541,7 @@ ex_ci <- list(`1a` = boot_ci(sw, note_npvi_comp), `1b` = boot_ci(col_x(onbeat, "
               `1_within_perf` = boot_ci(col_x(onbeat, "all4"), note_npvi_comp),
               `2a` = boot_ci(pf, prose_cv), `2b` = boot_ci(col_x(phrase_slow, "all4"), col_x(beat_cv, "all4")),
               `2c` = boot_ci(pf, col_x(phrase_slow, "all4")), `2d` = boot_ci(pf, col_x(beat_cv, "all4")),
-              # Strict-scansion 1c (Results 3.4; Table A14f), added 8 Nov 2026. Kept last so
+              # Strict-scansion 1c (Results 3.4; Table C22), added 8 Nov 2026. Kept last so
               # the resamples drawn for the CIs above are unchanged.
               `1c_strict` = boot_ci(sw_strict, col_x(onbeat, "all4")),
               # Poetry nPVI x composite note nPVI (r = .721; Results 5.3.1.2), added

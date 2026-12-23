@@ -4,7 +4,7 @@ Two scripts compute the values reported in §5.3 independently, one in R and one
 
 | File | What it does |
 |---|---|
-| `analyses/speech_music/results_section3_values.R` | Computes every §5.3 value that the other scripts do not write, and the exploratory metre and phrasing values (Appendix A14), into `output/speech_music/summaries/results_section3_values.csv`. |
+| `analyses/speech_music/results_section3_values.R` | Computes every §5.3 value that the other scripts do not write, and the exploratory metre and phrasing values (Exploratory Metre and Phrasing, Appendix C, Tables C17–C23), into `output/speech_music/summaries/results_section3_values.csv`. |
 | `results_section3_expected_values.py` (this folder) | Computes the same values in Python, into `results_section3_expected_values.csv` in this folder. |
 | `output/speech_music/summaries/results_section3_check.csv` | Written by the R script: each value beside its Python counterpart. Any that differ by more than 0.0005 are printed as a mismatch, so a run is checked by reading that output. |
 

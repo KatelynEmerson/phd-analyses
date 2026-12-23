@@ -1,5 +1,5 @@
 """Permutation tests of the primary speech-performance associations (Methods 2.6; Results 3.3.2;
-appendix Table A13), added 8 Nov 2026. Speech values are reassigned at random to players
+appendix Table C16), added 8 Nov 2026. Speech values are reassigned at random to players
 (B = 100,000 times by default), keeping each player's performance values together. For the 12
 movement x composed-duration combinations the statistic is the median Pearson r across combinations.
 Two-sided p = (1 + #|T*| >= |T|) / (B + 1). Holm across the six primary tests; the two note-CV tests

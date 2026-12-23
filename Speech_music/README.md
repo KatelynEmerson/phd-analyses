@@ -26,12 +26,12 @@ Run every script from this folder. The per-player IOI models must exist first, f
 
 ```bash
 Rscript analyses/npvi/note_value_npvi.R                          # note nPVI by written value
-Rscript analyses/speech_music/speech_performance_reliability.R   # the main measures, tables, and Figures 5.3–5.14
+Rscript analyses/speech_music/speech_performance_reliability.R   # the main measures, tables, and Figures 5.1–5.4
 Rscript analyses/speech_music/speech_sample_means_figure.R
 Rscript analyses/speech_music/speech_correlation_figure.R
 python3 docs/speech_music/checks/results_section3_expected_values.py   # the independent Python check
-Rscript analyses/speech_music/results_section3_values.R          # the §5.3 and Appendix A14 values, compared with the check
-python3 analyses/speech_music/permutation_tests.py               # Table A13
+Rscript analyses/speech_music/results_section3_values.R          # the §5.3 values and Tables C17–C23 (Exploratory Metre and Phrasing, Appendix C), compared with the check
+python3 analyses/speech_music/permutation_tests.py               # Table C16
 ```
 
 The two figure scripts read the speech table written by `speech_performance_reliability.R`, so they are rerun whenever it changes. The Python check computes the chapter's values independently and is run before `results_section3_values.R`, which prints any value on which the two disagree (see `docs/speech_music/checks/README.md`). `permutation_tests.py` reassigns the speech values across players 100,000 times (seed 20261108).
@@ -52,4 +52,4 @@ IOI is positive when a note is shorter (faster) than the performance's median, a
 
 ## Outputs
 
-Outputs are written under `output/<analysis>/`, in `models/`, `summaries/`, and `figures/`, and are not part of the repository. Every figure is saved with `save_figure()` (`analyses/_figure_file.R`), which writes the file name small in the top-right margin so that it can be cropped off, and every figure's text is in Times New Roman. The chapter's figures are `output/speech_music/figures/reader/figure03_` to `figure14_`, numbered by first mention (Figures 5.1 and 5.2 are methods figures made elsewhere), and `docs/speech_music/figures_tables.md` lists every table and figure with the script that makes it.
+Outputs are written under `output/<analysis>/`, in `models/`, `summaries/`, and `figures/`, and are not part of the repository. Every figure is saved with `save_figure()` (`analyses/_figure_file.R`), which writes the file name small in the top-right margin so that it can be cropped off, and every figure's text is in Times New Roman. The chapter's figures are in `output/speech_music/figures/reader/`, whose file names keep an earlier numbering: Figure 5.1 is `figure11_syllable_npvi_between_readings.png`, Figure 5.2 is `figure12_note_beat_npvi_across_movements.png`, Figure 5.3 is `figure14_poetry_npvi_note_composite.png`, and Figure 5.4 is `figure07_prose_rate_relative_tempo_by_organist.png`. The other files there are not in the chapter, and `docs/speech_music/figures_tables.md` lists every table and figure with the script that makes it.

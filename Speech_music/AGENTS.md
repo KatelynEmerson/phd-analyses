@@ -31,7 +31,7 @@ Every change ends with three steps:
 
 ## Changing the Section 3 scripts
 
-- `analyses/speech_music/results_section3_values.R` computes the Section 3 and Appendix A14 values and compares them with `docs/speech_music/checks/results_section3_expected_values.csv`, which the Python check writes. Rerun the Python check before the R script whenever an input changes.
+- `analyses/speech_music/results_section3_values.R` computes the Section 3 values and those of Exploratory Metre and Phrasing (Appendix C, Tables C17–C23) and compares them with `docs/speech_music/checks/results_section3_expected_values.csv`, which the Python check writes. Rerun the Python check before the R script whenever an input changes.
 - Bootstrap CIs (2,000 resamples, seed 20261101) are drawn in one sequence: add a new CI at the end of `ex_ci` so the earlier CIs do not change.
 - `analyses/speech_music/permutation_tests.py` uses seed 20261108.
 - Before replacing one of these scripts or its expected values, copy the old file to `docs/speech_music/archive/<name>_before_<change>_<date>.<ext>`.

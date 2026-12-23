@@ -5,7 +5,8 @@ interviews/
 *do_not_send*
 *names_to_review*
 
-# Large data, which come from the ORgAN dataset (see README).
+# Large data (see README). The alignment files that the analyses read are kept,
+# compressed, in organ_alignment/alignment_files.tar.gz.
 organ_alignment/output/
 organ_score_expression/input/notes.csv
 organ_score_expression/input/df_interpretation_note_features.parquet
