@@ -4,7 +4,8 @@ The files in this folder are sources rather than analysis outputs.
 
 | File | What it is |
 |---|---|
-| `notes.csv` | Every score note of every performance, with its performed onset and release, from the score-aligned MIDI. It is too large for GitHub and is in the ORgAN dataset; copy it here before building anything. It is the only note table the analyses read: `../mixed_methods_analyses` and `../Speech_music` read it from here through `ORGAN_SCORE_EXPRESSION_ROOT`. |
+| `notes.csv` | Every score note of every performance, with its performed onset and release, from the score-aligned MIDI. It is not in the repository itself: unpack it from `notes.csv.gz` before building anything. It is the only note table the analyses read: `../mixed_methods_analyses` and `../Speech_music` read it from here through `ORGAN_SCORE_EXPRESSION_ROOT`. |
+| `notes.csv.gz` | `notes.csv`, compressed, without the players' country of birth (which is in the ORgAN dataset's copy). `gunzip -k notes.csv.gz` writes `notes.csv`; `Rscript tools/write_notes_gz.R` remakes the compressed copy after any change. |
 | `notes_csv_changelog.md` | Every hand correction to `notes.csv`, with its date, reason, and old and new values. |
 | `performances_spreadsheet.csv` | The recording sessions: the audio, video, and MIDI clocks, and each take's number. |
 | `performers_spreadsheet.csv`, `.xlsx` | The participant questionnaire, which holds personal details and so is supplied with the ORgAN dataset rather than with this repository. |

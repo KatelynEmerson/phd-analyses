@@ -8,7 +8,7 @@ The default table holds Bach's Fantasia and Fugue in G minor, BWV 542 (`542a` an
 
 ## Inputs
 
-`input/notes.csv` holds every score note of every performance with its performed onset and release. It is too large for GitHub and is in the ORgAN dataset; copy it into `input/` before building anything. Its hand corrections are logged in `input/notes_csv_changelog.md`, and `input/README.md` describes the other inputs. The analyses use the version fixed on 17 November 2026 (`docs/DATA_FREEZE_2026-11-17.md`); any later change to `notes.csv` is logged there and in the changelog.
+`input/notes.csv` holds every score note of every performance with its performed onset and release. The repository keeps it compressed, as `input/notes.csv.gz`; unpack it before building anything, with `gunzip -k input/notes.csv.gz`. The compressed copy leaves out the players' country of birth, which is in the ORgAN dataset's `notes.csv` and which no script reads from it. After any change to `notes.csv`, rerun `Rscript tools/write_notes_gz.R` so that the two stay in step. Its hand corrections are logged in `input/notes_csv_changelog.md`, and `input/README.md` describes the other inputs. The analyses use the version fixed on 17 November 2026 (`docs/DATA_FREEZE_2026-11-17.md`); any later change to `notes.csv` is logged there and in the changelog.
 
 ## Building the Table of Score Features
 

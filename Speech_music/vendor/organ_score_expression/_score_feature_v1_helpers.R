@@ -870,6 +870,11 @@ align_v1_section_strips <- function(g, on_block_line = FALSE,
         return(1)
       }
       mid <- (upper + first_y[k]) / 2
+      # Nothing sits above the first family, so give its name the same distance
+      # from its first predictor as the second family's name has.
+      if (k == 1 && length(first_y) > 1 && is.finite(first_y[2]) && is.finite(last_y[1])) {
+        mid <- first_y[1] - (first_y[2] - last_y[1]) / 2
+      }
       1 - (mid - row_top_cm[row]) / heights_cm[row]
     }, numeric(1))
     names(strip_y) <- g$layout$name[ix_ord]
@@ -949,10 +954,14 @@ place_technique_legend_at_panel <- function(g, fig_width_in, panel_index = 3L) {
   if (!length(gap_cols)) {
     return(g)
   }
-  widths_cm[gap_cols[1]] <- widths_cm[gap_cols[1]] + (offset_from_first - before_tech)
+  # Never pull the Technique legend left: it would cover the last p-value label.
+  widths_cm[gap_cols[1]] <- widths_cm[gap_cols[1]] +
+    max(offset_from_first - before_tech, 0.6)
   box$widths <- grid::unit(widths_cm, "cm")
   box$vp$width <- grid::unit(sum(widths_cm), "cm")
-  box$vp$x <- grid::unit(0, "npc")
+  # Start under the first panel, or further left if the row is too wide to fit.
+  room_cm <- sum(col_cm[seq(panel_cols[1], max(panel_cols))])
+  box$vp$x <- grid::unit(min(0, room_cm - sum(widths_cm)), "cm")
   box$vp$justification <- c(0, 0.5)
   box$vp$valid.just <- c(0, 0.5)
   g$grobs[[i]] <- box
@@ -1212,7 +1221,9 @@ plot_v1_technique_forest <- function(td, title, subtitle, x_lab, legend_position
     forest_interval("ci95") %>%
     mutate(
       p_band = p_value_band(p.value),
-      section = droplevels(section)
+      section = droplevels(section),
+      # The thesis calls BWV 542a and 542b the Fantasia and the Fugue.
+      slice = factor(slice, levels = PIECES, labels = c("Fantasia", "Fugue", "MI", "MIV"))
     )
   # Filled squares (onset asynchrony, pch 15) read larger than circles/diamonds
   # at the same ggplot size; keep them at 3/4 of the other markers.
@@ -1269,6 +1280,12 @@ plot_v1_technique_forest <- function(td, title, subtitle, x_lab, legend_position
       )
     ) +
     ggplot2::scale_y_discrete() +
+    # Three labels per panel, so that the end labels of neighbouring panels
+    # do not collide; the unlabelled gridlines keep the finer steps.
+    ggplot2::scale_x_continuous(
+      breaks = function(lims) if (diff(lims) > 2) c(-1, 0, 1) else c(-0.4, 0, 0.4),
+      minor_breaks = function(lims) if (diff(lims) > 2) seq(-1.5, 1.5, 0.5) else seq(-0.6, 0.6, 0.2)
+    ) +
     v1_section_facet("slice", pad_section = FALSE) +
     ggplot2::labs(title = title, subtitle = subtitle, x = x_lab, y = NULL) +
     v1_overlay_forest_theme(legend_position = legend_position) +

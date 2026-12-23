@@ -2,7 +2,7 @@
 
 This folder aligns each performance's MIDI with the score, note by note, and stacks the alignments into one table (Chapter 3). Its output, `output/notes_stacked_raw.csv`, is not the note table the analyses read: that is `../organ_score_expression/input/notes.csv`, which carries later hand corrections to the score columns, logged in `../organ_score_expression/input/notes_csv_changelog.md`, that this folder does not reproduce. The stacked file is therefore never copied over it. The alignment folders in `output/` are too large for GitHub and are in the ORgAN dataset.
 
-Participants are identified by their numbers, 01–30, as in the rest of the repository and in the dataset's file names. The numbers follow the participants' surnames in alphabetical order, as in the ORgAN dataset, and the participants' names were removed from every file and folder name, the scripts, the stacked table, and the MIDI files' track names. The input paths in the Python scripts point to the original recording folders and must be edited before running.
+Participants are identified by their numbers, 01–30, as in the rest of the repository and in the dataset's file names. The participants' names were removed from every file and folder name, the scripts, the stacked table, and the MIDI files' track names. The input paths in the Python scripts point to the original recording folders and must be edited before running.
 
 ## Pipeline
 

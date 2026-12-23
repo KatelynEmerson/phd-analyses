@@ -14,7 +14,8 @@ Rplots.pdf
 # Large local media (see performances_spreadsheet.csv for metadata)
 input/audio/
 
-# Master note table (too large for GitHub). Keep a local copy in input/.
+# Master note table. Kept local: large, and holds players' country of birth.
+# The repository has input/notes.csv.gz instead (tools/write_notes_gz.R).
 input/notes.csv
 
 # Rebuilt from notes.csv; never commit derived tables

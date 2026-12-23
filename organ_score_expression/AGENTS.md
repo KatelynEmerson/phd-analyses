@@ -13,7 +13,7 @@ When a word is the name of a predictor, capitalise it as in `coef_term_labels_v1
 ## Do not
 
 - Do not read overlap CSVs (`df_*_overlap.csv`) or `df_note_articulation_features.csv` from `rhythmic_accents`. Rebuild from `input/notes.csv`.
-- Do not commit `input/notes.csv` (gitignored; too large for GitHub), `input/df_interpretation_note_features.parquet`, or `input/df_interpretation_note_annotations.csv`.
+- Do not commit `input/notes.csv` (gitignored: it is large and holds players' country of birth; commit `input/notes.csv.gz`, remade with `Rscript tools/write_notes_gz.R` after any change), `input/df_interpretation_note_features.parquet`, or `input/df_interpretation_note_annotations.csv`.
 - Do not commit `publicity/` (bios and advert decks). It is gitignored and stays local.
 - Do not start expectation-model work in this repo.
 - Do not fit per-performer models in this repo. Those OLS fits and later case studies live in the sibling `mixed_methods_analyses` repo, which pins the v1 contract and reads this repo’s parquet. See [docs/OPEN_WORK.md](docs/OPEN_WORK.md). The equal-player canonic β (mean of those fits) is computed there; overlay it here with `analyses/canonic_mean_beta_vs_piece.R`.

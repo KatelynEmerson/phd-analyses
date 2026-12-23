@@ -45,6 +45,7 @@ r_scripts <- c(
   "step7e_setM.R",
   "step7e_setM_own.R",
   "step7e_setN.R",
+  "step7e_setN_all_pairs.R",
   "step7e_setO.R",
   "step7e_resolution_pairs.R",
   "step7e_phrase_transitions.R",

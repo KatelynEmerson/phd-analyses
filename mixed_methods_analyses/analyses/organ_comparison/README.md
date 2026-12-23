@@ -10,9 +10,9 @@ All the scripts run in order, from the `mixed_methods_analyses` folder, with one
 Rscript analyses/organ_comparison/run_ch6.R
 ```
 
-`run_ch6.R` sets the time zone to UTC, runs the R scripts and then the four Python scripts (with `python3`, or the interpreter named in `CH6_PYTHON`), and stops at the first script that fails. It needs `notes.csv` and `df_interpretation_note_features.parquet` in `organ_score_expression/input/` (found through `ORGAN_SCORE_EXPRESSION_ROOT`, which defaults to `../organ_score_expression`), and `stepP_added_notes.R` also reads the alignment folders in `organ_alignment/output/` (or `ORGAN_ALIGNMENT_OUTPUT`). These files are in the ORgAN dataset rather than in this repository (see the root README). The minimums described below are on by default; `STEP7E_NO_MIN=1` removes the 20 ms minimum and `STEP7E_NO_TIME_MIN=1` removes the 2% minimum on durations compared as ratios, for the check reported in Appendix D.
+`run_ch6.R` sets the time zone to UTC, runs the R scripts and then the four Python scripts (with `python3`, or the interpreter named in `CH6_PYTHON`), and stops at the first script that fails. It needs `notes.csv` and `df_interpretation_note_features.parquet` in `organ_score_expression/input/` (found through `ORGAN_SCORE_EXPRESSION_ROOT`, which defaults to `../organ_score_expression`), and `stepP_added_notes.R` also reads the alignment folders in `organ_alignment/output/` (or `ORGAN_ALIGNMENT_OUTPUT`). The root README explains how to unpack `notes.csv`, which the repository keeps compressed, and where to find or rebuild the others. The minimums described below are on by default; `STEP7E_NO_MIN=1` removes the 20 ms minimum and `STEP7E_NO_TIME_MIN=1` removes the 2% minimum on durations compared as ratios, for the check reported in Appendix D.
 
-A 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expectation, and a 'probe' is a Point of inquiry. Files named `table64` produce Table 6.5. Code identifiers keep earlier names (`CHECK_chapter3_sample`, `ch4b` in older file names).
+The scripts use some earlier terms: a 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expectation, and a 'probe' is a Point of inquiry. Files named `table64` produce Table D6. Code identifiers keep earlier names (`CHECK_chapter3_sample`, `ch4b` in older file names).
 
 ## Conventions
 
@@ -32,9 +32,9 @@ A 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expe
 
 **Minimums.** A difference counts only when it exceeds the minimum for the unit in which its measure is expressed (§6.2.3): 2% for durations compared as ratios (`TIME_RATIO_HI_7E`, `TIME_RATIO_LO_7E`, and `MIN_TIME_RATIO_7E`); 20 ms for asynchronies, gaps or overlaps between two notes, and silences (`MIN_SEC_7E`); and 2 percentage points for beat-to-beat tempo variation and for articulation as a percentage of the inter-onset interval. The constants are set in `step7e_helpers.R`. A difference in the stated direction but within the minimum is labelled as such.
 
-**The local beat.** Silences beyond a written rest, and lengths compared with a written value, are priced at the participant's local beat: the median length of the spans in the eight beats before the place. A span counts if it lasts one written beat, or if it is longer only because the score has no note on the beats it skips, in which case it is divided by its number of beats; a span is left out if any beat it skips has a written note that was not captured. The window widens backwards one beat at a time until it holds at least three such spans, up to 16 beats, and a place with fewer than three is not measurable (`MIN_LOCAL_BEAT_SPANS_7E`, `LOCAL_BEAT_WINDOW_7E`, and `LOCAL_BEAT_WINDOW_MAX_7E`). Each result records the number of spans and the window used.
+**The local beat.** Silences beyond a written rest, and lengths compared with a written value, are measured against the participant's local beat: the median length of the spans in the eight beats before the place. A span counts if it lasts one written beat, or if it is longer only because the score has no note on the beats it skips, in which case it is divided by its number of beats; a span is left out if any beat it skips has a written note that was not captured. The window widens backwards one beat at a time until it holds at least three such spans, up to 16 beats, and a place with fewer than three is not measurable (`MIN_LOCAL_BEAT_SPANS_7E`, `LOCAL_BEAT_WINDOW_7E`, and `LOCAL_BEAT_WINDOW_MAX_7E`). Each result records the number of spans and the window used.
 
-**Verdicts.** An expectation is read at each organ separately, at Queens' first and at Emmanuel only where the notes on either side of the place were captured, and a statement comparing the organs needs both. A chord hold needs three captured pitches and less than 12 s, and overlaps over 3 s and silences over 8 s are rejected as capture faults. 'The next note' is always the next written note; if it was not captured, the value is missing rather than taken from a later note.
+**When an expectation holds.** An expectation is read at each organ separately, at Queens' first and at Emmanuel only where the notes on either side of the place were captured, and a statement comparing the organs needs both. A chord hold needs three captured pitches and less than 12 s, and overlaps over 3 s and silences over 8 s are rejected as capture faults. 'The next note' is always the next written note; if it was not captured, the value is missing rather than taken from a later note.
 
 ## The Scripts, in Run Order
 
@@ -51,7 +51,7 @@ A 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expe
 | `step4_order_check.R` | The six participants who played Queens' first against the others, and the repeat takes of the same movement on the same organ as a benchmark for the minimums. |
 | `step4b_changes_together.R` | Whether the changes in tempo, tempo variation, and articulation between the organs go together across participants. |
 
-**How alike each participant's two performances are (§6.4; Table 6.6).**
+**How alike each participant's two performances are (§6.4; Table D10).**
 
 | Script | What it does |
 |---|---|
@@ -71,13 +71,14 @@ A 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expe
 | `step6_chapter_figures.R` | The chapter's tempo and articulation figures (Figures 6.2 and 6.5) and Figure 6.7, the self-similarity figure (timing, articulation, and both asynchronies). |
 | `step8_self_similarity_figure.R` | A separate self-versus-others display, one panel per movement. Not Figure 6.7. |
 
-**Statements tested against the playing (§6.2.4; Table 6.5; Appendix D).** The 'places' scripts measure each named place for every participant at both organs, so that a participant's playing can be read against their own playing elsewhere and against the group; the 'claims' scripts then test each statement's expectations. `step7e_helpers.R` holds the shared functions and is not run on its own.
+**Statements tested against the playing (§6.2.4; Table D6 in Appendix D).** The 'places' scripts measure each named place for every participant at both organs, so that a participant's playing can be read against their own playing elsewhere and against the group; the 'claims' scripts then test each statement's expectations. `step7e_helpers.R` holds the shared functions and is not run on its own.
 
 | Script | What it does |
 |---|---|
 | `step7e_fantasia_places.R`, `step7e_fugue_places.R`, `step7e_fugue_entries.R`, `step7e_mi_places.R` | Named places in the Fantasia, joins by voice in the Fugue, the Fugue's 18 subject entries, and named places in MI and MIV. |
 | `step7e_setM.R`, `step7e_setM_own.R` | MI bars 120–122 (Point of inquiry 9): the hold of the bar 121 chord, the chorale re-entry, and each participant's own holds and bar-line silences as their baseline. |
 | `step7e_setN.R`, `step7e_setO.R` | The Fantasia's delayed cadences (Point of inquiry 1) and bars 31–37 (Point of inquiry 3). |
+| `step7e_setN_all_pairs.R` | The gap into the resolution, and the silence after it, at all ten of the Fantasia's delayed cadences, so that bar 44 can be read against the other nine (§6.3.2). |
 | `step7e_resolution_pairs.R`, `step7e_phrase_transitions.R` | Silences after every dissonance-resolution pair, and at every phrase transition, in the Fantasia. |
 | `step7e_same_spot_contrasts.R`, `step7e_vague_profiles.R` | Places where several participants described the same spot by different means, and descriptive profiles for statements too general to test. |
 | `step7e_setM_claims.R`, `step7e_setN_claims.R`, `step7e_setO_claims.R`, `step7e_fantasia_claims.R`, `step7e_fugue3942_claims.R`, `step7e_fugue_entry_claims.R`, `step7e_mi_claims.R` | The tests of each statement's expectations at those places. |
@@ -85,9 +86,9 @@ A 'claim' is a statement, a 'sub-prediction', 'component', or 'point' is an expe
 | `step7e_02_03_hold36.R`, `step7e_06_08_lift121.R`, `step7e_20_016_spread.R`, `step7e_25_04_bass.R` | Single statements read with the playing of every participant. |
 | `step7e_group_readings.R` | Each tested place read against the other participants at the same place and organ, for 'distinctive or shared' in the joint display. |
 | `step7e_same_at_both_passages.py` | Passages that participants said they played the same way at both organs. |
-| `step7e_table64_counts.py` | Counts the named-place rows of Table 6.5 from the results files, through `step7e_table64_expectation_ids.csv`, which lists each expectation's results file and row. |
+| `step7e_table64_counts.py` | Counts the named-place rows of Table D6 from the results files, through `step7e_table64_expectation_ids.csv`, which lists each expectation's results file and row. |
 
-**Post-play and end-of-interview statements (§6.3; Table 6.5, whole movements).**
+**Post-play and end-of-interview statements (§6.3; Table D6, whole movements or performances).**
 
 | Script | What it does |
 |---|---|

@@ -1,4 +1,4 @@
-"""Count Table 6.4's named-place expectations from the shipped step 7e results.
+"""Count Table D6's named-place expectations from the shipped step 7e results.
 
 The list beside this script names each main-interview expectation and the
 results row that carries its verdict. It has no transcript excerpts. Post-play

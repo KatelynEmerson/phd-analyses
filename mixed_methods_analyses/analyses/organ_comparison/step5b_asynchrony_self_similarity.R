@@ -18,7 +18,7 @@ fread <- function(...) .pseudo_fix_ids(data.table::fread(...))
 # -----------------------------------------------------------------------------
 # Step 5b. Like-for-like onset and offset asynchrony self-similarity.
 #
-# Table 6.6 asynchrony columns and Figure 6.7. Take 1, both organs.
+# Table D10 asynchrony columns and Figure 6.7. Take 1, both organs.
 # A chord is a score onset (onset) or score offset (offset) with at least
 # two captured notes. The value is the spread of performed times, as a
 # percent of that performance's crotchet. Like-for-like keeps a chord only
